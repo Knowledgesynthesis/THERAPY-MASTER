@@ -9,7 +9,7 @@ export const lipids: Topic = {
   icon: 'Activity',
   oneLiner: 'Estimate risk with PREVENT, set an LDL goal, then stack therapy until you reach it.',
   bigIdeas: [
-    'LDL goals are back: <100 mg/dL for borderline/intermediate risk, <70 for high risk, <55 for very high-risk ASCVD.',
+    'LDL goals are back: <100 mg/dL for borderline/intermediate risk, <70 for high risk and ASCVD, <55 for very high-risk ASCVD or ASCVD with CKD.',
     'Statin first; add ezetimibe, bempedoic acid or a PCSK9 antibody (no fixed order) when not at goal.',
     'Measure Lp(a) once in every adult; ≥125 nmol/L is a risk enhancer. CAC refines uncertain risk.',
   ],

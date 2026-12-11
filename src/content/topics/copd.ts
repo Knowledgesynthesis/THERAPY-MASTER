@@ -17,9 +17,9 @@ export const copd: Topic = {
   ladder: [
     { id: 'dx', title: 'Diagnose', tone: 'base', when: 'Dyspnea, cough or sputum + exposure', action: 'Spirometry: post-bronchodilator FEV₁/FVC <0.70. Check CBC with eosinophils, alpha-1 antitrypsin once, SpO₂.' },
     { id: 'all', title: 'For everyone', tone: 'base', when: 'Every patient', action: 'Stop smoking (varenicline/NRT + counseling), influenza, COVID, pneumococcal, RSV (≥60 y), Tdap vaccines; pulmonary rehab for groups B and E; inhaler technique; rescue SABA.' },
-    { id: 'A', title: 'Group A', tone: 'core', when: 'No exacerbations; mMRC 0–1 and CAT <10', action: 'A long-acting bronchodilator, LAMA preferred (GOLD 2027).', drugs: ['Tiotropium'] },
+    { id: 'A', title: 'Group A', tone: 'core', when: 'No exacerbations; mMRC 0–1 and CAT <10', action: 'A LAMA (GOLD 2027; earlier editions allowed either bronchodilator).', drugs: ['Tiotropium'] },
     { id: 'B', title: 'Group B', tone: 'core', when: 'No exacerbations; mMRC ≥2 or CAT ≥10', action: 'LABA + LAMA, ideally one inhaler.', drugs: ['Tiotropium/olodaterol'] },
-    { id: 'E', title: 'Group E', tone: 'add', when: '≥1 moderate or severe exacerbation in the past year', action: 'LABA + LAMA; add ICS (triple) if eosinophils ≥300, or ≥100 with continued exacerbations.', drugs: ['Tiotropium/olodaterol', 'Triple inhaler (ICS/LABA/LAMA)'] },
+    { id: 'E', title: 'Group E', tone: 'add', when: '≥1 moderate or severe exacerbation in the past year', action: 'LABA + LAMA; start triple (add ICS) if eosinophils ≥300. Escalate to triple later if exacerbations continue and eosinophils ≥100.', drugs: ['Tiotropium/olodaterol', 'Triple inhaler (ICS/LABA/LAMA)'] },
     { id: 'follow', title: 'Still exacerbating', tone: 'special', when: 'On LABA + LAMA ± ICS', action: 'Eos ≥300: dupilumab or mepolizumab. Chronic bronchitis + FEV₁ <50%: roflumilast. Former smokers: azithromycin. Persistent symptoms: ensifentrine.', drugs: ['Dupilumab', 'Mepolizumab', 'Roflumilast', 'Azithromycin', 'Ensifentrine'] },
     { id: 'exac', title: 'Exacerbation', tone: 'urgent', when: 'Acute worsening', action: 'SABA ± SAMA, prednisone 40 mg × 5 days, antibiotic if sputum purulence + more dyspnea or volume, or ventilated. Target SpO₂ 88–92%. Admit if severe.', drugs: ['Prednisone'] },
   ],

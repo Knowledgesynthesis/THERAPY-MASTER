@@ -17,7 +17,7 @@ export default function HypoSim() {
   const pts = Array.from({ length: 13 }, (_, w) => [w, frac(w)] as const);
   const X = (w: number) => 20 + (w / 12) * 270;
   const Y = (f: number) => 110 - f * 95;
-  const ready = week >= 6;
+  const ready = week >= 4;
 
   return (
     <SimFrame
@@ -28,10 +28,10 @@ export default function HypoSim() {
       </>}
       output={<>
         <Verdict tone={frail ? 'warn' : 'ok'} title={frail ? 'Start low and go slow' : `Full dose ≈ ${Math.round(full)} mcg/day → ${tab} mcg tablet`}>
-          {frail ? 'Start well below 1.6 mcg/kg and raise by 12.5–25 mcg every 6–8 weeks by TSH.' : '1.6 mcg/kg/day. Empty stomach, 30–60 minutes before breakfast, 4 h apart from calcium, iron and PPIs.'}
+          {frail ? 'Start well below 1.6 mcg/kg (12.5–25 mcg/day with coronary disease) and raise by 12.5–25 mcg every 4–8 weeks by TSH.' : '1.6 mcg/kg/day. Empty stomach, 30–60 minutes before breakfast, 4 h apart from calcium, iron and PPIs.'}
         </Verdict>
         <div className="rounded-xl border p-3">
-          <div className="mb-1 text-sm font-semibold">Why wait 6–8 weeks for TSH?</div>
+          <div className="mb-1 text-sm font-semibold">Why wait 4–8 weeks for TSH?</div>
           <svg viewBox="0 0 300 135" className="w-full" role="img" aria-label="Approach to steady state over weeks">
             <line x1={20} y1={110} x2={290} y2={110} stroke="currentColor" strokeOpacity=".3" />
             <line x1={20} y1={15} x2={290} y2={15} stroke="rgb(16 185 129)" strokeDasharray="4 3" />
