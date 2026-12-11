@@ -40,7 +40,7 @@ export function Ladder({ topic }: { topic: Topic }) {
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-xs font-bold">{i + 1}</span>
                       <span className="font-semibold">{r.title}</span>
-                      <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide', t.chip)}>{t.label}</span>
+                      {t.label.toLowerCase() !== r.title.toLowerCase() && <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide', t.chip)}>{t.label}</span>}
                     </span>
                     <span className="mt-1 block text-sm text-muted-foreground">{r.when}</span>
                   </button>
