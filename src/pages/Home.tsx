@@ -1,141 +1,82 @@
 import { Link } from 'react-router-dom';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { BookOpen, FlaskConical, ClipboardCheck, TrendingUp, ArrowRight } from 'lucide-react';
-import { useStore } from '@/store/useStore';
+import { ArrowRight, Brain, Layers, SlidersHorizontal, Stethoscope } from 'lucide-react';
+import { TOPICS, GROUPS } from '@/content/topics';
+import { QUESTIONS } from '@/content/questions';
+import { CASES } from '@/content/cases';
+import { useProgress } from '@/store/progress';
+import { Card } from '@/components/ui/Card';
+import { Ring } from '@/components/ui/Ring';
+import { TopicIcon } from '@/components/ui/TopicIcon';
+import { topicMastery } from '@/lib/mastery';
 
-export function Home() {
-  const { conditions, userProgress } = useStore();
-
-  const stats = {
-    totalConditions: conditions.length,
-    studiedConditions: userProgress.conditionsStudied.length,
-    completedCases: userProgress.completedCases.length,
-    assessmentsTaken: Object.keys(userProgress.assessmentScores).length,
-  };
-
-  const features = [
-    {
-      title: 'Conditions',
-      description: 'Evidence-based treatment protocols for chronic diseases',
-      icon: BookOpen,
-      href: '/conditions',
-      count: stats.totalConditions,
-    },
-    {
-      title: 'Case Scenarios',
-      description: 'Interactive patient cases with treatment sequencing',
-      icon: FlaskConical,
-      href: '/cases',
-      count: stats.completedCases,
-    },
-    {
-      title: 'Assessments',
-      description: 'Test your knowledge with Step 3-style questions',
-      icon: ClipboardCheck,
-      href: '/assessment',
-      count: stats.assessmentsTaken,
-    },
-  ];
+export default function Home() {
+  const p = useProgress();
+  const overall = TOPICS.reduce((a, t) => a + topicMastery(t.id, p), 0) / TOPICS.length;
+  const correct = Object.values(p.answers).filter(Boolean).length;
+  const next = TOPICS.find((t) => topicMastery(t.id, p) < 1) ?? TOPICS[0];
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-4xl font-bold tracking-tight">Welcome to Therapy Master</h1>
-        <p className="text-xl text-muted-foreground">
-          Master evidence-based treatment sequencing for chronic disease management
-        </p>
-      </div>
-
-      {/* Progress Overview */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5" />
-            Your Progress
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Conditions Studied</p>
-              <p className="text-3xl font-bold">{stats.studiedConditions}</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Cases Completed</p>
-              <p className="text-3xl font-bold">{stats.completedCases}</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Assessments Taken</p>
-              <p className="text-3xl font-bold">{stats.assessmentsTaken}</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Total Conditions</p>
-              <p className="text-3xl font-bold">{stats.totalConditions}</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Features Grid */}
-      <div className="grid gap-6 md:grid-cols-3">
-        {features.map((feature) => (
-          <Card key={feature.title} className="relative overflow-hidden">
-            <CardHeader>
-              <feature.icon className="h-8 w-8 mb-2 text-primary" />
-              <CardTitle>{feature.title}</CardTitle>
-              <CardDescription>{feature.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Link to={feature.href}>
-                <Button variant="outline" className="w-full group">
-                  Get Started
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+      <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/15 via-background to-violet-500/10 p-6 sm:p-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="flex-1">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Master chronic disease therapy by doing it.</h1>
+            <p className="mt-3 max-w-xl text-muted-foreground">
+              Ten conditions. For each: the treatment ladder, a live simulator where you change the patient and watch the plan change, drug flip cards, a monitoring timeline, and questions that test decisions. Updated to ADA 2026, AHA/ACC 2025–2026, KDIGO 2024, GOLD 2027 and GINA 2026.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link to={`/topics/${next.id}`} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">
+                {overall > 0 ? 'Continue' : 'Start'} with {next.name} <ArrowRight className="h-4 w-4" />
               </Link>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* Key Learning Areas */}
-      <Card>
-        <CardHeader>
-          <CardTitle>What You'll Learn</CardTitle>
-          <CardDescription>Master the complete treatment decision framework</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <h4 className="font-semibold">Treatment Sequencing</h4>
-              <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
-                <li>First-line therapy selection</li>
-                <li>Add-on medication logic</li>
-                <li>When to switch vs. intensify</li>
-              </ul>
-            </div>
-            <div className="space-y-2">
-              <h4 className="font-semibold">Clinical Decision-Making</h4>
-              <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
-                <li>Monitoring intervals and labs</li>
-                <li>Complication prevention</li>
-                <li>Outpatient vs. inpatient management</li>
-              </ul>
+              <Link to="/practice" className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-medium hover:bg-muted">Mixed practice</Link>
             </div>
           </div>
-        </CardContent>
-      </Card>
+          <div className="flex items-center gap-4 self-start rounded-2xl bg-background/70 p-4 shadow-sm">
+            <Ring value={overall} size={84} stroke={8} label="Overall mastery" />
+            <div className="text-sm">
+              <div className="font-semibold">Overall mastery</div>
+              <div className="text-muted-foreground">{correct}/{QUESTIONS.length} questions right</div>
+              <div className="text-muted-foreground">{Object.keys(p.cases).length}/{CASES.length} cases solved</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Disclaimer */}
-      <Card className="border-muted-foreground/20">
-        <CardContent className="pt-6">
-          <p className="text-sm text-muted-foreground text-center">
-            <strong>Educational Use Only:</strong> This platform is designed for medical education and board exam preparation.
-            It is not intended for clinical decision-making. Always refer to current clinical guidelines and consult with
-            appropriate specialists for patient care decisions.
-          </p>
-        </CardContent>
-      </Card>
+      <section className="grid gap-3 sm:grid-cols-4">
+        {[
+          { icon: SlidersHorizontal, t: 'Simulate', d: 'Move sliders, watch the plan change.' },
+          { icon: Stethoscope, t: 'Cases', d: 'Branching patients with feedback on every choice.' },
+          { icon: Brain, t: 'Practice', d: 'Decision questions, retry what you missed.' },
+          { icon: Layers, t: 'Drug cards', d: 'Flip to recall doses and cautions.' },
+        ].map((f) => (
+          <div key={f.t} className="flex items-start gap-3 rounded-2xl border p-4">
+            <f.icon className="mt-0.5 h-5 w-5 text-primary" />
+            <div><div className="font-semibold">{f.t}</div><div className="text-sm text-muted-foreground">{f.d}</div></div>
+          </div>
+        ))}
+      </section>
+
+      {GROUPS.map((g) => (
+        <section key={g}>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{g}</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TOPICS.filter((t) => t.group === g).map((t) => (
+              <Link key={t.id} to={`/topics/${t.id}`}>
+                <Card className="group flex h-full items-start gap-3 p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <span className="rounded-xl p-2" style={{ background: `hsl(${t.hue} 70% 50% / .15)` }}>
+                    <TopicIcon name={t.icon} className="h-6 w-6" style={{ color: `hsl(${t.hue} 70% 45%)` }} />
+                  </span>
+                  <div className="flex-1">
+                    <div className="font-semibold">{t.name}</div>
+                    <div className="mt-0.5 text-sm text-muted-foreground">{t.oneLiner}</div>
+                  </div>
+                  <Ring value={topicMastery(t.id, p)} size={40} stroke={4} color={`hsl(${t.hue} 70% 50%)`} />
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

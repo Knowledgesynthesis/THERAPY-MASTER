@@ -1,57 +1,52 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useStore } from './store/useStore';
-import { useEffect } from 'react';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
 
-// Layout
-import { Header } from './components/layout/Header';
-import { Sidebar } from './components/layout/Sidebar';
+const Topics = lazy(() => import('@/pages/Topics'));
+const TopicPage = lazy(() => import('@/pages/TopicPage'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
-// Pages
-import { Home } from './pages/Home';
-import { Conditions } from './pages/Conditions';
-import { ConditionDetail } from './pages/ConditionDetail';
-import { Cases } from './pages/Cases';
-import { CaseDetail } from './pages/CaseDetail';
-import { Algorithms } from './pages/Algorithms';
-import { Assessment } from './pages/Assessment';
-import { Monitoring } from './pages/Monitoring';
-import { Settings } from './pages/Settings';
+// Old links (v1 used /conditions/diabetes etc.)
+const OLD: Record<string, string> = {
+  diabetes: 't2d', 't2dm': 't2d', 'type-2-diabetes': 't2d', hypertension: 'htn', lipids: 'lipids', hyperlipidemia: 'lipids',
+  'heart-failure': 'hf', heartfailure: 'hf', copd: 'copd', asthma: 'asthma', ckd: 'ckd', hypothyroidism: 'hypothyroid',
+  hyperthyroidism: 'hyperthyroid', osteoporosis: 'osteo',
+};
+function OldCondition() {
+  const { id = '' } = useParams();
+  return <Navigate to={OLD[id] ? `/topics/${OLD[id]}` : '/topics'} replace />;
+}
 
-function App() {
-  const { darkMode } = useStore();
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [darkMode]);
-
+export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-background">
-        <Header />
-        <Sidebar />
-
-        <main className="md:pl-64 pt-16">
-          <div className="container mx-auto p-4 md:p-8">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/conditions" element={<Conditions />} />
-              <Route path="/conditions/:id" element={<ConditionDetail />} />
-              <Route path="/cases" element={<Cases />} />
-              <Route path="/cases/:id" element={<CaseDetail />} />
-              <Route path="/algorithms" element={<Algorithms />} />
-              <Route path="/assessment" element={<Assessment />} />
-              <Route path="/monitoring" element={<Monitoring />} />
-              <Route path="/settings" element={<Settings />} />
-            </Routes>
-          </div>
-        </main>
-      </div>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/topics" element={<Topics />} />
+            <Route path="/topics/:id" element={<TopicPage />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/sources" element={<Sources />} />
+            <Route path="/conditions" element={<Navigate to="/topics" replace />} />
+            <Route path="/conditions/:id" element={<OldCondition />} />
+            <Route path="/assessment" element={<Navigate to="/practice" replace />} />
+            <Route path="/algorithms" element={<Navigate to="/topics" replace />} />
+            <Route path="/monitoring" element={<Navigate to="/topics" replace />} />
+            <Route path="/settings" element={<Navigate to="/sources" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </Shell>
     </BrowserRouter>
   );
 }
-
-export default App;

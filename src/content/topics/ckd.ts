@@ -1,0 +1,51 @@
+import type { Topic } from '../types';
+
+export const ckd: Topic = {
+  id: 'ckd',
+  name: 'Chronic Kidney Disease',
+  short: 'CKD',
+  group: 'Kidney',
+  hue: 142,
+  icon: 'Filter',
+  oneLiner: 'Stage by eGFR and albuminuria, then stack kidney protection: RASi, SGLT2i, finerenone, GLP-1 RA.',
+  bigIdeas: [
+    'CKD = eGFR <60 or albuminuria (UACR ≥30 mg/g) for >3 months. Stage with both: G1–G5 and A1–A3. Albuminuria predicts as much as eGFR.',
+    'SGLT2i for most CKD with eGFR ≥20 (T2D, UACR ≥200, or HF); RASi at max tolerated dose for albuminuria; finerenone for T2D with residual albuminuria.',
+    'An early creatinine rise up to 30% after RASi or SGLT2i is expected hemodynamics, not injury. Keep the drug.',
+  ],
+  updated: 'KDIGO 2024: SGLT2i for eGFR ≥20 (1A); SBP <120 when tolerated; KFRE 5-year risk 3–5% for referral. 2025: semaglutide labeled for CKD in T2D (FLOW). CKM 2026 aligns.',
+  ladder: [
+    { id: 'stage', title: 'Stage', tone: 'base', when: 'eGFR <60 or UACR ≥30 for >3 months', action: 'Repeat to confirm chronicity. Stage G (eGFR) × A (UACR). Urinalysis, renal ultrasound, review nephrotoxins (NSAIDs, PPIs long-term).' },
+    { id: 'base', title: 'Foundation', tone: 'base', when: 'All CKD', action: 'BP: SBP <120 if tolerated (KDIGO) / <130/80 (ACC/AHA). Statin if age ≥50 with eGFR <60. Avoid NSAIDs. Dose-adjust drugs. Sodium <2 g/day.', drugs: ['Atorvastatin'] },
+    { id: 'rasi', title: 'RAS inhibitor', tone: 'core', when: 'A2–A3 with diabetes; A3 without diabetes', action: 'ACEi or ARB to max tolerated dose. Continue unless creatinine rises >30% within 4 weeks. Never ACEi + ARB.', drugs: ['Losartan', 'Lisinopril'] },
+    { id: 'sglt2', title: 'SGLT2 inhibitor', tone: 'core', when: 'eGFR ≥20 with T2D, UACR ≥200, or HF (consider eGFR 20–45 with UACR <200)', action: 'Dapagliflozin or empagliflozin 10 mg. Continue down to dialysis.', drugs: ['Dapagliflozin / empagliflozin'] },
+    { id: 'fin', title: 'Finerenone', tone: 'add', when: 'T2D, eGFR ≥25, K normal, UACR ≥30 despite max RASi', action: 'Add finerenone; check K at 4 weeks.', drugs: ['Finerenone'] },
+    { id: 'glp', title: 'GLP-1 RA', tone: 'add', when: 'T2D + CKD, especially residual albuminuria', action: 'Semaglutide 1 mg weekly (FLOW: 24% fewer kidney events).', drugs: ['Semaglutide'] },
+    { id: 'refer', title: 'Refer', tone: 'special', when: 'eGFR <30, UACR ≥300 (PCR ≥500), KFRE 5-y ≥3–5%, sustained eGFR drop >20–30% on these drugs, hematuria with casts, refractory K or BP', action: 'Nephrology: plan for anemia, bone-mineral disease, acidosis, transplant and dialysis access.' },
+  ],
+  drugs: [
+    { name: 'Losartan', cls: 'ARB', dose: '50 mg → 100 mg daily.', monitor: 'K and creatinine 2–4 weeks after start or change.', avoid: 'Pregnancy; ACEi + ARB.', why: 'Slows progression in albuminuric CKD (RENAAL).', src: ['lbl-losartan', 'kdigo24'] },
+    { name: 'Lisinopril', cls: 'ACE inhibitor', dose: '10 mg → 20–40 mg daily (5 mg start if eGFR 10–30).', monitor: 'K, creatinine, cough.', avoid: 'Angioedema history; pregnancy.', why: 'Alternative RASi.', src: ['lbl-lisinopril', 'kdigo24'] },
+    { name: 'Dapagliflozin / empagliflozin', cls: 'SGLT2 inhibitor', dose: '10 mg daily.', monitor: 'Volume, eGFR dip at 2–4 weeks (expected).', avoid: 'Do not start dapagliflozin at eGFR <25; hold when acutely ill.', why: 'Kidney failure or death ↓ ~30–40% (DAPA-CKD, EMPA-KIDNEY).', src: ['lbl-dapa', 'lbl-empa', 'kdigo24'] },
+    { name: 'Finerenone', cls: 'Nonsteroidal MRA', dose: '10 mg daily if eGFR 25–<60, 20 mg if ≥60 → target 20 mg.', monitor: 'K at 4 weeks and after changes; hold if K >5.5, restart 10 mg when ≤5.0.', avoid: 'K >5.0 at start, eGFR <25, strong CYP3A4 inhibitors.', why: 'Kidney and CV events ↓ in T2D CKD (FIDELIO/FIGARO).', src: ['lbl-finerenone', 'kdigo24'] },
+    { name: 'Semaglutide', cls: 'GLP-1 RA', dose: 'Titrate to 1 mg weekly for CKD in T2D.', monitor: 'GI tolerance, volume.', why: 'Kidney outcomes ↓ (FLOW).', src: ['lbl-ozempic', 'ckm26'] },
+    { name: 'Atorvastatin', cls: 'Statin', dose: 'Moderate or high intensity.', why: 'Age ≥50 with eGFR <60 (1A). Do not start in dialysis.', src: ['kdigo24'] },
+  ],
+  monitoring: [
+    { when: 'Start', dayOffset: 0, what: 'eGFR (creatinine ± cystatin C), UACR, BMP, CBC, Ca/PO₄/PTH if G3+', why: 'Stage and find complications.', src: ['kdigo24'] },
+    { when: '2–4 wk', dayOffset: 21, what: 'Creatinine + K after RASi, SGLT2i or MRA', why: '<30% rise: continue. >30%: check volume, NSAIDs, renal artery stenosis.', src: ['kdigo24'] },
+    { when: '4 wk', dayOffset: 28, what: 'K after finerenone', why: 'Label-required check.', src: ['lbl-finerenone'] },
+    { when: '1–4×/yr', dayOffset: 180, what: 'eGFR + UACR', why: 'At least yearly; more often with higher risk (heat map).', src: ['kdigo24', 'ada26'] },
+  ],
+  admit: ['K ≥6.5 or ECG changes', 'Uremic symptoms: pericarditis, encephalopathy, bleeding', 'Volume overload unresponsive to diuretics', 'AKI on CKD with oliguria'],
+  pitfalls: [
+    { text: 'Stopping ACEi/ARB or SGLT2i for an expected creatinine bump <30%.', src: ['kdigo24'] },
+    { text: 'Checking eGFR but not UACR: albuminuria drives the treatment decisions.', src: ['kdigo24'] },
+    { text: 'Holding SGLT2i because "eGFR is too low for glucose control": the kidney benefit persists down to eGFR 20.', src: ['kdigo24'] },
+    { text: 'Combining ACEi + ARB, or spironolactone + finerenone.', src: ['kdigo24'] },
+    { text: 'Missing drug dosing: metformin (stop <30), gabapentin, DOACs, antibiotics.', src: ['lbl-metformin'] },
+  ],
+  sim: 'ckd',
+  simTitle: 'KDIGO heat map, therapy eligibility, creatinine-rise check',
+  src: ['kdigo24', 'ckm26', 'ada26'],
+};
