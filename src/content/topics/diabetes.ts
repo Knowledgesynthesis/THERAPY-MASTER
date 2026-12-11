@@ -1,0 +1,52 @@
+import type { Topic } from '../types';
+
+export const diabetes: Topic = {
+  id: 't2d',
+  name: 'Type 2 Diabetes',
+  short: 'T2D',
+  group: 'Cardiometabolic',
+  hue: 262,
+  icon: 'Droplet',
+  oneLiner: 'Pick drugs by the organs you need to protect first, then by glucose.',
+  bigIdeas: [
+    'Heart, kidney and weight decide the drug before A1C does: ASCVD, HF or CKD → SGLT2i and/or GLP-1 RA regardless of A1C.',
+    'GLP-1–based therapy comes before insulin unless glucose is severe (A1C >10% or glucose ≥300 mg/dL) or the patient is catabolic.',
+    'Start combination therapy when A1C is 1.5–2.0% above goal; reassess every 3 months until at goal.',
+  ],
+  updated: 'ADA 2026: GLP-1–based therapy preferred over insulin; GIP/GLP-1 RA or GLP-1 RA for obesity + HFpEF; GLP-1 RA preferred when eGFR <30; CGM from diagnosis for insulin users.',
+  ladder: [
+    { id: 'base', title: 'Foundation', tone: 'base', when: 'Everyone, at diagnosis', action: 'Nutrition, 150 min/week activity, aim for 5–7% weight loss. Set A1C goal (<7% for most). Start statin if 40–75 y.', drugs: [] },
+    { id: 'organ', title: 'Organ protection', tone: 'core', when: 'ASCVD, HF, CKD (eGFR 20–60 or albuminuria), or high CV risk', action: 'SGLT2i and/or GLP-1 RA with proven benefit, irrespective of A1C or metformin use.', drugs: ['Empagliflozin', 'Dapagliflozin', 'Semaglutide'] },
+    { id: 'glucose', title: 'Glucose + weight', tone: 'core', when: 'No compelling organ indication', action: 'Metformin is low-cost and effective; add or choose GLP-1 RA or tirzepatide when weight loss is a goal. Consider combination at start if A1C ≥1.5% above goal.', drugs: ['Metformin', 'Semaglutide', 'Tirzepatide'] },
+    { id: 'intensify', title: 'Intensify', tone: 'add', when: 'Above goal after 3 months', action: 'Add from another class. Never pair a DPP-4i with a GLP-1–based drug. Lower sulfonylurea/insulin when adding GLP-1 RA or SGLT2i.', drugs: ['Sitagliptin'] },
+    { id: 'insulin', title: 'Insulin', tone: 'special', when: 'A1C >10%, glucose ≥300 mg/dL, catabolic symptoms, or goal not met on GLP-1–based therapy', action: 'Basal insulin 0.1–0.2 U/kg/day (or 10 U); keep GLP-1 RA on board; watch for overbasalization (bedtime-to-morning drop ≥50 mg/dL).', drugs: ['Insulin glargine'] },
+    { id: 'urgent', title: 'Admit', tone: 'urgent', when: 'DKA, HHS, glucose with altered mentation or dehydration', action: 'Hospital: IV fluids, IV insulin, potassium.', drugs: [] },
+  ],
+  drugs: [
+    { name: 'Metformin', cls: 'Biguanide', dose: 'IR 500 mg BID or 850 mg daily with meals → +500 mg/week; max 2,550 mg/day (ER max 2,000 mg).', monitor: 'eGFR at least yearly; B12 periodically (neuropathy, anemia).', avoid: 'eGFR <30. Do not start at eGFR 30–45. Hold for iodinated contrast if eGFR 30–60.', why: 'Cheap, weight-neutral, no hypoglycemia.', src: ['lbl-metformin', 'ada26'] },
+    { name: 'Semaglutide', cls: 'GLP-1 RA (weekly)', dose: '0.25 mg weekly × 4 wk → 0.5 mg → 1 mg → 2 mg (≥4 wk per step).', monitor: 'GI symptoms, retinopathy if rapid A1C fall, weight.', avoid: 'Personal/family history of medullary thyroid cancer or MEN2; prior pancreatitis (caution).', why: 'MACE reduction (SUSTAIN-6), kidney benefit (FLOW, CKD indication 2025), large weight loss.', src: ['lbl-ozempic', 'ada26'] },
+    { name: 'Tirzepatide', cls: 'GIP/GLP-1 RA (weekly)', dose: '2.5 mg weekly × 4 wk → +2.5 mg every ≥4 wk; max 15 mg.', monitor: 'GI tolerance, weight, hypoglycemia with insulin/SU.', avoid: 'MTC/MEN2 history. Do not combine with GLP-1 RA or DPP-4i.', why: 'Largest A1C and weight reduction; HFpEF + obesity benefit (SUMMIT).', src: ['lbl-mounjaro', 'ada26'] },
+    { name: 'Empagliflozin', cls: 'SGLT2 inhibitor', dose: '10 mg daily (may increase to 25 mg for glucose).', monitor: 'Volume, genital hygiene, ketones when sick; expected small eGFR dip.', avoid: 'Glycemic use not recommended eGFR <30. Hold 3 days before surgery; sick-day rule.', why: 'HF hospitalization and CKD progression ↓ independent of A1C.', src: ['lbl-empa', 'ada26'] },
+    { name: 'Dapagliflozin', cls: 'SGLT2 inhibitor', dose: 'Glucose: 5 → 10 mg daily. HF/CKD/CV: 10 mg daily.', monitor: 'As empagliflozin.', avoid: 'Do not start at eGFR <25 (may continue). Glycemic use not recommended eGFR <45.', why: 'DAPA-HF, DAPA-CKD.', src: ['lbl-dapa'] },
+    { name: 'Sitagliptin', cls: 'DPP-4 inhibitor', dose: '100 mg daily; 50 mg eGFR 30–<45; 25 mg eGFR <30.', monitor: 'Renal dose.', avoid: 'With GLP-1 RA or tirzepatide (no added benefit).', why: 'Well tolerated, weight neutral, modest A1C effect.', src: ['lbl-sitagliptin', 'ada26'] },
+    { name: 'Insulin glargine', cls: 'Basal insulin', dose: '0.1–0.2 U/kg/day or 10 U once daily; titrate to fasting goal.', monitor: 'Fasting glucose/CGM, hypoglycemia, weight.', avoid: 'Overbasalization: >0.5 U/kg/day signals, bedtime-to-morning drop ≥50 mg/dL.', why: 'Most potent A1C lowering; needed when catabolic.', src: ['lbl-glargine', 'ada26'] },
+  ],
+  monitoring: [
+    { when: 'Start', dayOffset: 0, what: 'A1C, eGFR, UACR, lipids, eye and foot exam', why: 'Baseline organ damage drives drug choice.', src: ['ada26'] },
+    { when: '12 wk', dayOffset: 84, what: 'Lipid panel after statin start', why: 'Within 12 weeks, then yearly.', src: ['lip26'] },
+    { when: '3 mo', dayOffset: 90, what: 'A1C', why: 'Every 3 months until at goal, then at least twice a year.', src: ['ada26'] },
+    { when: 'Yearly', dayOffset: 365, what: 'UACR + eGFR, monofilament foot exam, lipids, B12 on metformin', why: 'Annual complication screen (1–4×/yr if CKD).', src: ['ada26'] },
+    { when: '1–2 y', dayOffset: 540, what: 'Retinal exam', why: 'Every 1–2 years if no retinopathy and at goal; yearly if any retinopathy.', src: ['ada26'] },
+  ],
+  admit: ['DKA or HHS', 'Glucose >600 mg/dL or altered mentation', 'Unable to keep fluids down on SGLT2i or insulin (euglycemic DKA risk)'],
+  pitfalls: [
+    { text: 'Waiting for metformin failure before giving an SGLT2i or GLP-1 RA to a patient with ASCVD, HF or CKD.', src: ['ada26'] },
+    { text: 'Adding a DPP-4i to a GLP-1 RA: no added benefit.', src: ['ada26'] },
+    { text: 'Starting insulin when a GLP-1–based drug would do; when insulin is needed, keep the GLP-1 RA.', src: ['ada26'] },
+    { text: 'Escalating basal insulin past ~0.5 U/kg/day while prandial glucose is the problem (overbasalization).', src: ['ada26'] },
+    { text: 'Forgetting sick-day rules: hold SGLT2i and metformin when vomiting or dehydrated.', src: ['ada26'] },
+  ],
+  sim: 't2d',
+  simTitle: 'Drug picker + basal insulin titrator',
+  src: ['ada26', 'lbl-metformin', 'lbl-ozempic', 'lbl-mounjaro', 'lbl-empa', 'lbl-dapa', 'lbl-glargine'],
+};

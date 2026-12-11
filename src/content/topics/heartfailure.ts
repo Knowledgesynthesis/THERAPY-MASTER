@@ -1,0 +1,53 @@
+import type { Topic } from '../types';
+
+export const heartFailure: Topic = {
+  id: 'hf',
+  name: 'Heart Failure',
+  short: 'HF',
+  group: 'Cardiometabolic',
+  hue: 0,
+  icon: 'Heart',
+  oneLiner: 'Classify by ejection fraction, then start all four pillars fast and at low doses.',
+  bigIdeas: [
+    'HFrEF (EF ≤40%): ARNI, evidence-based beta-blocker, MRA and SGLT2i together. Sequence matters less than speed: start all within weeks, low doses first.',
+    'HFpEF (EF ≥50%) and HFmrEF (41–49%): SGLT2i, then GLP-1 RA/tirzepatide when obese, and finerenone; diuretics for congestion.',
+    'Titrate every 1–2 weeks with labs and vitals (STRONG-HF); a rising creatinine up to 30% or BP 95–100 with no symptoms is not a reason to stop.',
+  ],
+  updated: '2026 AHA/ACC CKM and HFpEF consensus: SGLT2i for all HFpEF, GLP-1 RA/tirzepatide class 1 for obesity + HFpEF, finerenone (FINEARTS-HF) for EF >40%. Still ARNI first in HFrEF (2022).',
+  ladder: [
+    { id: 'classify', title: 'Classify', tone: 'base', when: 'New HF diagnosis', action: 'Echo for EF: HFrEF ≤40%, HFmrEF 41–49%, HFpEF ≥50%, HFimpEF = prior ≤40% now >40%. BNP/NT-proBNP, BMP, CBC, iron studies, TSH, A1C, lipids, ECG.' },
+    { id: 'decongest', title: 'Decongest', tone: 'base', when: 'Any EF with congestion', action: 'Loop diuretic to euvolemia (furosemide or torsemide); daily weights.' },
+    { id: 'pillars', title: 'Four pillars (HFrEF)', tone: 'core', when: 'EF ≤40%', action: 'ARNI (or ACEi/ARB if ARNI not possible) + carvedilol/metoprolol succinate/bisoprolol + spironolactone/eplerenone + dapagliflozin/empagliflozin. All class 1.', drugs: ['Sacubitril/valsartan', 'Carvedilol', 'Metoprolol succinate', 'Spironolactone', 'Dapagliflozin / empagliflozin'] },
+    { id: 'pef', title: 'HFpEF / HFmrEF', tone: 'core', when: 'EF >40%', action: 'SGLT2i for all. Semaglutide or tirzepatide with obesity. Finerenone (eGFR ≥25, K ≤5.0). Consider ARNI in women or EF <55–60%. Treat BP, AF, sleep apnea.', drugs: ['Dapagliflozin / empagliflozin', 'Finerenone'] },
+    { id: 'more', title: 'Add-ons (HFrEF)', tone: 'add', when: 'Still symptomatic on optimized GDMT', action: 'Black patients NYHA III–IV: hydralazine/isosorbide dinitrate. Iron deficiency (ferritin <100, or 100–299 + TSAT <20%): IV iron. HR ≥70 in sinus on max beta-blocker: ivabradine.', drugs: ['Hydralazine/ISDN'] },
+    { id: 'device', title: 'Devices', tone: 'special', when: 'EF ≤35% after ≥3 months GDMT', action: 'ICD for NYHA II–III with life expectancy ≥1 year (≥40 days post-MI). CRT for LBBB with QRS ≥150 ms. Refer to cardiology/electrophysiology.' },
+    { id: 'urgent', title: 'Admit', tone: 'urgent', when: 'Decompensation', action: 'Hypoxia, rest dyspnea, SBP <90 with poor perfusion, new arrhythmia with symptoms, K >6.0, creatinine sharply up with oliguria.' },
+  ],
+  drugs: [
+    { name: 'Sacubitril/valsartan', cls: 'ARNI', dose: '49/51 mg BID (24/26 mg if ACEi/ARB-naive or low dose, eGFR <30, moderate liver disease) → double every 2–4 weeks → target 97/103 mg BID.', monitor: 'BP, K, creatinine 1–2 weeks after each step.', avoid: 'Angioedema history. Stop ACEi 36 hours before. Pregnancy.', why: '20% fewer CV deaths/HF admissions vs enalapril (PARADIGM-HF).', src: ['lbl-entresto', 'hf22'] },
+    { name: 'Carvedilol', cls: 'Beta-blocker', dose: '3.125 mg BID → double every 2 weeks → 25 mg BID (50 mg BID if >85 kg).', monitor: 'HR, BP, fatigue, congestion.', avoid: 'Decompensated HF (do not start while wet); symptomatic bradycardia.', why: 'Mortality ↓ ~35% in HFrEF.', src: ['lbl-carvedilol', 'hfdose24'] },
+    { name: 'Metoprolol succinate', cls: 'Beta-blocker', dose: '12.5–25 mg daily → double every 2 weeks → 200 mg daily. (Bisoprolol 1.25 → 10 mg daily.)', monitor: 'HR, BP.', avoid: 'Metoprolol tartrate is not the evidence-based drug for HFrEF.', why: 'Mortality ↓ (MERIT-HF).', src: ['hfdose24', 'hf22'] },
+    { name: 'Spironolactone', cls: 'MRA', dose: '25 mg daily → 25–50 mg (eplerenone 25 → 50 mg).', monitor: 'K and creatinine within 1 week, then monthly for 3 months.', avoid: 'Start only if eGFR >30 and K <5.0. Hold if K >5.5.', why: 'Mortality ↓ 30% (RALES).', src: ['lbl-spironolactone', 'hfdose24'] },
+    { name: 'Dapagliflozin / empagliflozin', cls: 'SGLT2 inhibitor', dose: '10 mg daily, no titration.', monitor: 'Volume (may cut loop dose), genital hygiene.', avoid: 'Type 1 diabetes; do not start dapagliflozin if eGFR <25.', why: 'HF admission ↓ across all EF (DAPA-HF, EMPEROR, DELIVER).', src: ['lbl-dapa', 'lbl-empa', 'hf22', 'ckm26'] },
+    { name: 'Finerenone', cls: 'Nonsteroidal MRA', dose: 'HF EF ≥40%: 10 mg (eGFR 25–<60) → 20 mg, or 20 mg (eGFR ≥60) → 40 mg.', monitor: 'K at 4 weeks and after changes.', avoid: 'K >5.0, eGFR <25. Not with spironolactone/eplerenone.', why: 'Fewer HF events in HFmrEF/HFpEF (FINEARTS-HF).', src: ['lbl-finerenone', 'ckm26', 'hfpef26'] },
+    { name: 'Hydralazine/ISDN', cls: 'Vasodilator combination', dose: 'Fixed-dose 37.5/20 mg: 1 tab TID → 2 tabs TID.', monitor: 'Headache, hypotension.', why: 'Mortality ↓ in Black patients NYHA III–IV on GDMT (A-HeFT); option when ARNI/ACEi/ARB not tolerated.', src: ['lbl-bidil', 'hf22'] },
+  ],
+  monitoring: [
+    { when: 'Start', dayOffset: 0, what: 'Echo, NT-proBNP, BMP, CBC, iron studies, TSH', why: 'Classify EF, find reversible causes and iron deficiency.', src: ['hf22'] },
+    { when: '1–2 wk', dayOffset: 10, what: 'Vitals + K/creatinine after each step', why: 'Titrate every 1–2 weeks (STRONG-HF).', src: ['strong'] },
+    { when: '3 mo', dayOffset: 90, what: 'Target or max-tolerated doses', why: 'GDMT optimized within ~3 months.', src: ['strong', 'hf22'] },
+    { when: '3–6 mo', dayOffset: 120, what: 'Repeat echo on optimized GDMT', why: 'Decide ICD/CRT; recognize HFimpEF (keep meds).', src: ['hf22'] },
+    { when: 'Each visit', dayOffset: 180, what: 'Weight, NYHA class, BP, HR, K, creatinine', why: 'Catch congestion early.' },
+  ],
+  admit: ['SpO₂ <90% or rest dyspnea', 'SBP <90 with cold extremities or confusion', 'K ≥6.0 or sharp creatinine rise with low urine output', 'Syncope or sustained VT'],
+  pitfalls: [
+    { text: 'Waiting to max one drug before starting the next: start all four pillars at low doses within weeks.', src: ['strong', 'hf22'] },
+    { text: 'Stopping GDMT for a creatinine rise <30% or asymptomatic BP in the 90s.', src: ['hf22'] },
+    { text: 'Switching ACEi to ARNI without the 36-hour washout (angioedema).', src: ['lbl-entresto'] },
+    { text: 'Stopping meds when EF recovers (HFimpEF): relapse is common.', src: ['hf22'] },
+    { text: 'Using diltiazem/verapamil, NSAIDs, TZDs or dronedarone in HFrEF.', src: ['hf22'] },
+  ],
+  sim: 'hf',
+  simTitle: 'GDMT builder with safety gates',
+  src: ['hf22', 'ckm26', 'hfpef26', 'strong', 'hfdose24'],
+};

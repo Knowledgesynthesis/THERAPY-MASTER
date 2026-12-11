@@ -1,0 +1,52 @@
+import type { Topic } from '../types';
+
+export const hypertension: Topic = {
+  id: 'htn',
+  name: 'Hypertension',
+  short: 'HTN',
+  group: 'Cardiometabolic',
+  hue: 350,
+  icon: 'HeartPulse',
+  oneLiner: 'Confirm it out of office, treat to <130/80, and start two drugs in one pill when BP is ≥140/90.',
+  bigIdeas: [
+    'Diagnose with home or ambulatory readings; a validated upper-arm cuff, not a cuffless device.',
+    'Goal <130/80 for nearly all adults (SBP <120 encouraged when tolerated).',
+    'Stage 2 (≥140/90): two first-line classes from the start, ideally one single-pill combination.',
+  ],
+  updated: '2025 AHA/ACC guideline replaces 2017: PREVENT risk score (10-y CVD ≥7.5%) replaces pooled cohort equations; single-pill combination preferred for stage 2; UACR for everyone; screen resistant HTN for primary aldosteronism regardless of potassium.',
+  ladder: [
+    { id: 'confirm', title: 'Confirm', tone: 'base', when: 'Office BP ≥130/80', action: 'Home BP (average of readings over ≥1 week) or 24-h ABPM. Labs: BMP, glucose/A1C, lipids, TSH, CBC, urinalysis, UACR, ECG.' },
+    { id: 'life', title: 'Lifestyle for all', tone: 'base', when: 'Elevated or any stage', action: 'Sodium <2,300 mg (ideal 1,500), potassium-rich diet if kidneys allow, DASH pattern, ≥5% weight loss if overweight, 75–150 min/week activity, alcohol ideally none (≤2 men / ≤1 women).' },
+    { id: 's1', title: 'Stage 1: decide by risk', tone: 'core', when: '130–139 / 80–89', action: 'Start one drug if CVD, diabetes, CKD or PREVENT 10-y CVD ≥7.5%. Otherwise 3–6 months of lifestyle, then a drug if still ≥130/80.', drugs: ['Amlodipine', 'Lisinopril', 'Losartan', 'Chlorthalidone'] },
+    { id: 's2', title: 'Stage 2: two drugs', tone: 'core', when: '≥140 / 90', action: 'Two first-line classes (ACEi/ARB + DHP-CCB or thiazide-type), single-pill combination preferred.', drugs: ['Amlodipine', 'Lisinopril', 'Losartan', 'Chlorthalidone'] },
+    { id: 'triple', title: 'Triple therapy', tone: 'add', when: 'Above goal on two drugs', action: 'ACEi/ARB + DHP-CCB + thiazide-type at full doses. Check adherence and home technique first.', drugs: ['Chlorthalidone', 'Hydrochlorothiazide'] },
+    { id: 'resistant', title: 'Resistant', tone: 'special', when: 'Above goal on 3 drugs incl. diuretic, or needs 4', action: 'Screen for primary aldosteronism (aldosterone/renin) regardless of K. Add spironolactone (PATHWAY-2). Look for sleep apnea, NSAIDs, alcohol.', drugs: ['Spironolactone'] },
+    { id: 'urgent', title: 'Emergency', tone: 'urgent', when: '>180/120 with new organ damage', action: 'Chest pain, neuro deficit, dyspnea/pulmonary edema, AKI, vision loss, pregnancy → ED. Severe BP without acute damage is managed outpatient: restart/intensify oral therapy, recheck soon.' },
+  ],
+  drugs: [
+    { name: 'Amlodipine', cls: 'DHP calcium channel blocker', dose: '5 mg daily (2.5 mg if small, frail or hepatic impairment) → max 10 mg.', monitor: 'Ankle edema (dose related).', avoid: 'Not a substitute for ACEi/ARB when albuminuria present.', why: 'Strong, simple, metabolically neutral.', src: ['lbl-amlodipine', 'htn25'] },
+    { name: 'Lisinopril', cls: 'ACE inhibitor', dose: '10 mg daily → 20–40 mg; max 80 mg (start 5 mg with diuretic).', monitor: 'K and creatinine 1–2 weeks after start or dose change; cough.', avoid: 'Pregnancy, angioedema history, bilateral renal artery stenosis. Never with ARB or sacubitril/valsartan.', why: 'First choice with albuminuria, diabetes, HFrEF.', src: ['lbl-lisinopril', 'htn25'] },
+    { name: 'Losartan', cls: 'ARB', dose: '50 mg daily (25 mg if volume depleted) → max 100 mg.', monitor: 'K and creatinine 1–2 weeks after start.', avoid: 'Pregnancy. Never with ACEi.', why: 'ACEi alternative without cough.', src: ['lbl-losartan', 'htn25'] },
+    { name: 'Chlorthalidone', cls: 'Thiazide-like diuretic', dose: '12.5–25 mg daily (label start 25 mg).', monitor: 'Na, K, glucose, uric acid at 2–4 weeks.', avoid: 'Gout flares, hyponatremia in older adults.', why: 'Long-acting; preferred thiazide-type in trials.', src: ['lbl-chlorthalidone', 'htn25'] },
+    { name: 'Hydrochlorothiazide', cls: 'Thiazide diuretic', dose: '12.5–25 mg daily (label up to 50 mg).', monitor: 'Na, K, glucose.', avoid: 'Weaker per mg than chlorthalidone; use 25 mg+ in combos.', why: 'Common in single-pill combinations.', src: ['lbl-hctz', 'htn25'] },
+    { name: 'Spironolactone', cls: 'Mineralocorticoid receptor antagonist', dose: '25 mg daily → 50 mg (label 25–100 mg).', monitor: 'K and creatinine at 1 week and 4 weeks, then periodically.', avoid: 'K >5.0, eGFR <30; gynecomastia.', why: 'Best 4th drug for resistant HTN (PATHWAY-2).', src: ['lbl-spironolactone', 'pathway2', 'htn25'] },
+  ],
+  monitoring: [
+    { when: 'Start', dayOffset: 0, what: 'Home BP technique, BMP, UACR, lipids, A1C, TSH, ECG', why: 'Find target organ damage and secondary causes.', src: ['htn25'] },
+    { when: '1–2 wk', dayOffset: 10, what: 'K + creatinine after ACEi/ARB/MRA/diuretic', why: 'Creatinine rise up to 30% is expected; K >5.5 needs action.', src: ['htn25', 'kdigo24'] },
+    { when: '1 mo', dayOffset: 30, what: 'BP visit; titrate', why: 'Adjust monthly until at goal.', src: ['htn25'] },
+    { when: '3–6 mo', dayOffset: 135, what: 'At goal: BP check', why: 'Every 3–6 months once controlled.' },
+    { when: 'Yearly', dayOffset: 365, what: 'BMP, UACR, lipids, risk re-estimate', why: 'Track kidneys and overall CVD risk.', src: ['htn25'] },
+  ],
+  admit: ['BP >180/120 with chest pain, neuro deficit, dyspnea, AKI or papilledema', 'Pregnancy ≥160/110 or any preeclampsia symptoms'],
+  pitfalls: [
+    { text: 'Diagnosing from one office reading or a wrist/cuffless device.', src: ['htn25'] },
+    { text: 'Starting monotherapy at 160/100: two drugs from the start get to goal faster.', src: ['htn25'] },
+    { text: 'ACEi + ARB together: more hyperkalemia and AKI, no benefit.', src: ['htn25'] },
+    { text: 'Sending asymptomatic 185/115 to the ED: without acute organ damage, adjust oral meds and follow up closely.', src: ['htn25'] },
+    { text: 'Calling it resistant before checking adherence, home technique, NSAIDs and screening for primary aldosteronism.', src: ['htn25'] },
+  ],
+  sim: 'htn',
+  simTitle: 'BP classifier and treatment decision',
+  src: ['htn25', 'pathway2'],
+};

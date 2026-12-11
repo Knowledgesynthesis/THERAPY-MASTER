@@ -1,92 +1,32 @@
 import { Link } from 'react-router-dom';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { useStore } from '@/store/useStore';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { CASES } from '@/content/cases';
+import { TOPIC } from '@/content/topics';
+import { useProgress } from '@/store/progress';
+import { Card } from '@/components/ui/Card';
+import { TopicIcon } from '@/components/ui/TopicIcon';
 
-export function Cases() {
-  const { cases, conditions, userProgress } = useStore();
-
-  const getCaseCondition = (caseId: string) => {
-    const caseItem = cases.find(c => c.id === caseId);
-    if (!caseItem) return null;
-    return conditions.find(c => c.id === caseItem.conditionId);
-  };
-
+export default function Cases() {
+  const done = useProgress((s) => s.cases);
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Case Scenarios</h1>
-        <p className="text-muted-foreground">
-          Practice treatment sequencing with interactive patient cases
-        </p>
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2">
-        {cases.map((caseScenario) => {
-          const condition = getCaseCondition(caseScenario.id);
-          const isCompleted = userProgress.completedCases.includes(caseScenario.id);
-
+    <div>
+      <h1 className="text-2xl font-bold">Cases</h1>
+      <p className="mb-4 text-muted-foreground">Real decisions, one step at a time. A wrong choice explains itself and you try again.</p>
+      <div className="grid gap-3 md:grid-cols-2">
+        {CASES.map((c) => {
+          const t = TOPIC[c.topic];
           return (
-            <Card key={caseScenario.id} className="relative">
-              {isCompleted && (
-                <div className="absolute top-4 right-4">
-                  <Badge variant="secondary" className="gap-1">
-                    <CheckCircle2 className="h-3 w-3" />
-                    Completed
-                  </Badge>
+            <Link key={c.id} to={`/cases/${c.id}`}>
+              <Card className="flex h-full gap-3 p-4 transition hover:shadow-md" style={{ borderLeft: `4px solid hsl(${t.hue} 70% 50%)` }}>
+                <TopicIcon name={t.icon} className="mt-1 h-5 w-5 shrink-0" style={{ color: `hsl(${t.hue} 70% 45%)` }} />
+                <div className="flex-1">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.name} · {c.steps.length} steps</div>
+                  <div className="font-semibold">{c.title}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">{c.patient}</div>
                 </div>
-              )}
-
-              <CardHeader>
-                <div className="flex items-start gap-3">
-                  <div className="flex-1">
-                    <CardTitle className="text-xl mb-2">
-                      {condition?.name || 'Unknown Condition'}
-                    </CardTitle>
-                    <Badge variant="outline">{condition?.category}</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-
-              <CardContent className="space-y-4">
-                <div>
-                  <h4 className="font-semibold text-sm mb-2">Patient Profile</h4>
-                  <p className="text-sm text-muted-foreground">
-                    {caseScenario.patientProfile.age}yo {caseScenario.patientProfile.sex === 'M' ? 'Male' : 'Female'}
-                    {caseScenario.patientProfile.comorbidities.length > 0 &&
-                      ` with ${caseScenario.patientProfile.comorbidities.join(', ')}`}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-sm mb-2">Presentation</h4>
-                  <p className="text-sm text-muted-foreground line-clamp-3">
-                    {caseScenario.presentation}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-sm mb-2">Learning Objectives</h4>
-                  <ul className="space-y-1">
-                    {caseScenario.learningObjectives.slice(0, 2).map((obj, idx) => (
-                      <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
-                        <span className="text-primary">•</span>
-                        <span>{obj}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link to={`/cases/${caseScenario.id}`}>
-                  <Button className="w-full group">
-                    Start Case
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+                {done[c.id] && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" aria-label="Solved" />}
+              </Card>
+            </Link>
           );
         })}
       </div>

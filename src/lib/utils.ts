@@ -1,21 +1,11 @@
-import { type ClassValue, clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { type ClassValue, clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
 
-export function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  });
-}
+export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function calculateMasteryLevel(scores: number[]): number {
-  if (scores.length === 0) return 0;
-  const average = scores.reduce((a, b) => a + b, 0) / scores.length;
-  return Math.round(average);
-}
+/** Topic accent color from hue, readable in light and dark. */
+export const hsl = (h: number, s = 70, l = 50, a = 1) => `hsl(${h} ${s}% ${l}% / ${a})`;
