@@ -51,13 +51,13 @@ export default function Flashcards() {
               className="relative h-80 w-full transition-transform duration-500 [transform-style:preserve-3d]"
               style={{ transform: flip ? 'rotateY(180deg)' : undefined }}
             >
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 bg-card p-6 [backface-visibility:hidden]" style={{ borderColor: `hsl(${c.topic.hue} 70% 50%)` }}>
+              <div aria-hidden={flip} className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 bg-card p-6 [backface-visibility:hidden]" style={{ borderColor: `hsl(${c.topic.hue} 70% 50%)` }}>
                 <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.topic.name}</div>
                 <div className="mt-2 text-3xl font-bold">{c.name}</div>
                 <div className="mt-1 text-muted-foreground">{c.cls}</div>
                 <div className="mt-6 text-sm text-muted-foreground">Starting dose? Main caution? Tap to flip.</div>
               </div>
-              <div className="absolute inset-0 overflow-auto rounded-3xl border-2 bg-card p-5 text-left [backface-visibility:hidden] [transform:rotateY(180deg)]" style={{ borderColor: `hsl(${c.topic.hue} 70% 50%)` }}>
+              <div aria-hidden={!flip} className="absolute inset-0 overflow-auto rounded-3xl border-2 bg-card p-5 text-left [backface-visibility:hidden] [transform:rotateY(180deg)]" style={{ borderColor: `hsl(${c.topic.hue} 70% 50%)` }}>
                 <div className="font-bold">{c.name}</div>
                 <div className="mt-2 text-sm"><b>Dose:</b> {c.dose}</div>
                 {c.monitor && <div className="mt-2 text-sm"><b>Monitor:</b> {c.monitor}</div>}

@@ -116,7 +116,7 @@ export default function TopicPage() {
       {tab === 'simulate' && (
         <div>
           <h2 className="mb-1 text-lg font-semibold">{t.simTitle}</h2>
-          <p className="mb-4 text-sm text-muted-foreground">Change the patient. The plan on the right updates as you go.</p>
+          <p className="mb-4 text-sm text-muted-foreground">Change the patient. The plan updates as you go.</p>
           {Sim ? <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}><Sim /></Suspense> : <p>No simulator yet.</p>}
         </div>
       )}
