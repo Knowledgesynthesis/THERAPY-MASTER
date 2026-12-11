@@ -50,7 +50,7 @@ eq(goldGroup(1, 0, 8, 1), 'E', 'GOLD 2027 E (1 moderate)'); eq(goldGroup(0, 1, 5
 eq(gIdx(95), 0, 'G1'); eq(gIdx(60), 1, 'G2 at 60'); eq(gIdx(59), 2, 'G3a'); eq(gIdx(44), 3, 'G3b'); eq(gIdx(29), 4, 'G4'); eq(gIdx(10), 5, 'G5');
 eq(aIdx(20), 0, 'A1'); eq(aIdx(30), 1, 'A2 at 30'); eq(aIdx(300), 1, 'A2 at 300'); eq(aIdx(301), 2, 'A3');
 const base = { ascvd: false, ldl190: false, dm: false, dmHigh: false, prevent: 2, cac: 'na' as const };
-eq(lipidGoal({ ...base, ascvd: true }).goal, 55, 'lipids ASCVD'); eq(lipidGoal({ ...base, prevent: 12 }).goal, 70, 'lipids PREVENT 12%');
+eq(lipidGoal({ ...base, ascvd: true }).goal, 70, 'lipids ASCVD'); eq(lipidGoal({ ...base, ascvd: true, ascvdVhigh: true }).goal, 55, 'lipids ASCVD very high'); eq(lipidGoal({ ...base, ldl190: true }).goal, 100, 'lipids LDL 190'); eq(lipidGoal({ ...base, ldl190: true, ldl190High: true }).goal, 70, 'lipids LDL 190 + FH'); eq(lipidGoal({ ...base, prevent: 12 }).goal, 70, 'lipids PREVENT 12%');
 eq(lipidGoal({ ...base, prevent: 6 }).goal, 100, 'lipids PREVENT 6%'); eq(lipidGoal(base).goal, null, 'lipids low risk');
 eq(mmiDose(1.2), '5–10 mg/day', 'MMI 1.2x'); eq(mmiDose(1.8), '10–20 mg/day', 'MMI 1.8x'); eq(mmiDose(2.5), '30–40 mg/day', 'MMI 2.5x');
 const bone = { t: -1.5, hipVert: false, recent: false, multiple: false, mof: 10, hip: 1 };

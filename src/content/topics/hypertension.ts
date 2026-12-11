@@ -33,9 +33,9 @@ export const hypertension: Topic = {
   ],
   monitoring: [
     { when: 'Start', dayOffset: 0, what: 'Home BP technique, BMP, UACR, lipids, A1C, TSH, ECG', why: 'Find target organ damage and secondary causes.', src: ['htn25'] },
-    { when: '1–2 wk', dayOffset: 10, what: 'K + creatinine after ACEi/ARB/MRA/diuretic', why: 'Creatinine rise up to 30% is expected; K >5.5 needs action.', src: ['htn25', 'kdigo24'] },
-    { when: '1 mo', dayOffset: 30, what: 'BP visit; titrate', why: 'Adjust monthly until at goal.', src: ['htn25'] },
-    { when: '3–6 mo', dayOffset: 135, what: 'At goal: BP check', why: 'Every 3–6 months once controlled.' },
+    { when: '1–4 wk', dayOffset: 14, what: 'K + creatinine 2–4 weeks after ACEi/ARB/diuretic (1 week after an MRA)', why: 'Creatinine rise up to 30% is expected; K >5.5 needs action.', src: ['htn25', 'kdigo24'] },
+    { when: '1 mo', dayOffset: 30, what: 'BP visit; titrate', why: 'Adjust monthly until at goal.', src: ['htn25', 'targetbp'] },
+    { when: '3–6 mo', dayOffset: 135, what: 'At goal: BP check', why: 'Every 3–6 months once controlled.', src: ['targetbp'] },
     { when: 'Yearly', dayOffset: 365, what: 'BMP, UACR, lipids, risk re-estimate', why: 'Track kidneys and overall CVD risk.', src: ['htn25'] },
   ],
   admit: ['BP >180/120 with chest pain, neuro deficit, dyspnea, AKI or papilledema', 'Pregnancy ≥160/110 or any preeclampsia symptoms'],
@@ -48,5 +48,5 @@ export const hypertension: Topic = {
   ],
   sim: 'htn',
   simTitle: 'BP classifier and treatment decision',
-  src: ['htn25', 'pathway2'],
+  src: ['htn25', 'targetbp', 'pathway2'],
 };
